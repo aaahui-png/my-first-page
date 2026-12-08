@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Us - Guangda Travel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* 图片说明：每个 .ph 先显示渐变占位；把真实照片放进 images 文件夹并用同名文件，会自动盖在渐变上面 */
+
+  /* ===== 横幅 ===== */
+  .hero {
+    position: relative; height: 420px; color: #fff;
+    display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 24px;
+    background:
+      linear-gradient(rgba(0,0,0,.18), rgba(0,0,0,.18)),
+      url("images/about-hero.jpg") center / cover,
+      linear-gradient(to bottom, #3f7fb5 0%, #8db8d6 55%, #5b6b78 100%);
+  }
+  .breadcrumb { position: absolute; top: 18px; left: 48px; font-size: 9px; letter-spacing: .06em; }
+  .breadcrumb span { margin: 0 10px; opacity: .6; }
+  .hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 4vw, 56px); text-shadow: 0 2px 12px rgba(0,0,0,.35); }
+
+  /* ===== 第一屏介绍（米色底，左文右图） ===== */
+  .intro { background: var(--cream); padding: 72px 0; }
+  .intro .container { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .intro h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 3.2vw, 40px); line-height: 1.3; margin-bottom: 36px; }
+  .intro p { font-size: 12.5px; line-height: 2; color: var(--muted); margin-bottom: 20px; letter-spacing: .02em; }
+  .ph { aspect-ratio: 1.23; background-size: cover; background-position: center; }
+  .ph.boat {
+    background-image: url("images/about-boat.jpg"), linear-gradient(to bottom, #4a8fcb 0%, #7fb0d8 50%, #1f4e79 100%);
+  }
+  .ph.lake {
+    aspect-ratio: 1.18;
+    background-image: url("images/about-lake.jpg"), linear-gradient(to bottom, #6aa6d6 0%, #4f7d5b 55%, #2f5d86 100%);
+  }
+
+  /* ===== 数据条 ===== */
+  .glance { padding: 44px 0 48px; }
+  .glance .tag { font-size: 8.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); margin-bottom: 26px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .stat { padding: 0 24px; border-left: 1px solid var(--line); }
+  .stat:first-child { border-left: 0; padding-left: 0; }
+  .stat b { display: block; font-family: var(--serif); font-weight: 400; font-size: 42px; line-height: 1.1; }
+  .stat span { font-size: 10.5px; color: var(--muted); }
+
+  /* ===== 使命（黑底） ===== */
+  .mission { background: var(--black); color: #fff; padding: 56px 0 64px; text-align: center; }
+  .mission .tag { font-size: 8px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+  .mission h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.4; max-width: 840px; margin: 22px auto 18px; }
+  .mission .vision { font-size: 11px; color: #a9a9a3; }
+  .pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px; text-align: left; margin-top: 56px; }
+  .pillar .num { font-family: var(--serif); font-style: italic; color: var(--gold); font-size: 26px; margin-bottom: 14px; }
+  .pillar h3 { font-size: 10px; font-weight: 700; padding-bottom: 12px; border-bottom: 1px solid #333; margin-bottom: 14px; }
+  .pillar p { font-size: 10.5px; line-height: 1.9; color: #a9a9a3; }
+
+  /* ===== 本地视角（米色底，左图右列表） ===== */
+  .local { background: var(--cream); padding: 64px 0 72px; }
+  .local .container { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .local .tag { font-size: 8px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+  .local h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 2.8vw, 34px); line-height: 1.25; margin: 14px 0 14px; }
+  .local .sub { font-size: 10.5px; color: var(--muted); line-height: 1.7; max-width: 300px; margin-bottom: 26px; }
+  .row-item {
+    display: grid; grid-template-columns: 1fr auto; gap: 4px 16px;
+    border-top: 1px solid var(--line); padding: 16px 0 18px;
+  }
+  .row-item:last-child { border-bottom: 1px solid var(--line); }
+  .row-item h3 { font-family: var(--serif); font-weight: 400; font-size: 18px; }
+  .row-item p { grid-column: 1; font-size: 10.5px; color: var(--muted); }
+  .row-item a { grid-row: 1; grid-column: 2; align-self: start; font-size: 8px; font-weight: 700; letter-spacing: .06em; color: var(--link); border-bottom: 1px solid var(--link); }
+
+  /* ===== 团队 ===== */
+  .team { padding: 64px 0 72px; text-align: center; }
+  .team h2 { font-size: 18px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; }
+  .team .sub { font-size: 10.5px; color: var(--muted); margin: 14px 0 34px; }
+  .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; text-align: left; }
+  .member .photo { aspect-ratio: 1.26; background: #bdbdbd; margin-bottom: 14px; }
+  .member b { display: block; font-family: var(--serif); font-weight: 400; font-size: 17px; }
+  .member span { font-size: 9px; color: var(--muted); }
+
+  /* ===== 行动号召 ===== */
+  .cta { background: var(--cream); padding: 72px 24px 80px; text-align: center; }
+  .cta h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 3vw, 38px); margin-bottom: 14px; }
+  .cta p { font-size: 11.5px; color: var(--muted); line-height: 1.7; max-width: 440px; margin: 0 auto 28px; }
+  .cta .btns { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+
+  /* ===== 手机 ===== */
+  @media (max-width: 820px) {
+    .breadcrumb { left: 16px; }
+    .hero { height: 300px; }
+    .intro .container, .local .container { grid-template-columns: 1fr; gap: 32px; }
+    .intro { padding: 48px 0; }
+    .stats { grid-template-columns: 1fr 1fr; row-gap: 28px; }
+    .stat:nth-child(odd) { border-left: 0; padding-left: 0; }
+    .pillars { grid-template-columns: 1fr 1fr; }
+    .team-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <a class="logo" href="index.html"><span class="logo-mark">G</span>GUANGDA Travel</a>
+  <nav class="nav">
+    <a href="index.html" class="caret">Home</a>
+    <a href="#" class="caret">Travel Services</a>
+    <a href="#">Blog</a>
+    <a href="about.html" class="active">About Us</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <div class="header-right">
+    <span class="lang">EN⌄</span>
+    <a class="signin" href="#">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+      <span>Sign in</span>
+    </a>
+    <a href="contact.html" class="btn-red">Plan My Trip</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="breadcrumb">HOME <span>/</span> About us</div>
+  <h1>A more personal way into China</h1>
+</section>
+
+<section class="intro">
+  <div class="container">
+    <div>
+      <h2>More than places to see.<br>A country to connect with.</h2>
+      <p>China, Personally begins with your curiosity. A neighbourhood you want to explore, a local craft you want to understand, or a conversation that opens a different perspective. We shape your visit around the things that matter to you.</p>
+      <p>With 34 years in China travel, we are more than a travel provider. We bring private journeys, language support, business visits and wellbeing experiences together into one fully tailored plan, with space for the unexpected and support whenever you need it.</p>
+    </div>
+    <div class="ph boat" role="img" aria-label="Traditional junk boat in Hong Kong harbour"></div>
+  </div>
+</section>
+
+<section class="glance">
+  <div class="container">
+    <div class="tag">At a glance</div>
+    <div class="stats">
+      <div class="stat"><b>34</b><span>Years in China travel</span></div>
+      <div class="stat"><b>4</b><span>Services</span></div>
+      <div class="stat"><b>24/7</b><span>Multilingual support</span></div>
+      <div class="stat"><b>1:1</b><span>Personal planning &amp; local support</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="mission">
+  <div class="container">
+    <div class="tag">Our mission</div>
+    <h2>Built on expertise, driven by innovation and guided by warmth, we create journeys that are personal, safe, comfortable and meaningful.</h2>
+    <p class="vision">Our vision: to be a trusted provider of tailored travel, making journeys a bridge between people and the world, past and future.</p>
+    <div class="pillars">
+      <div class="pillar"><div class="num">01</div><h3>Global resources</h3><p>Trusted hotels, transport and local partners, plus visa-free arrival, payment and language support for international guests.</p></div>
+      <div class="pillar"><div class="num">02</div><h3>Deep local knowledge</h3><p>From northern snow villages to southern coasts, journeys shaped by local culture, for visitors and residents alike.</p></div>
+      <div class="pillar"><div class="num">03</div><h3>24-hour support</h3><p>A multilingual team on call before, during and after your trip.</p></div>
+      <div class="pillar"><div class="num">04</div><h3>Safe and compliant</h3><p>Compliant with tourism laws at home and abroad, with emergency procedures ready.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="local">
+  <div class="container">
+    <div class="ph lake" role="img" aria-label="Mountain lake with pine trees"></div>
+    <div>
+      <div class="tag">Our local perspective</div>
+      <h2>Local connections,<br>personal support</h2>
+      <p class="sub">One point of contact for experiences and practical support throughout your visit.</p>
+      <div class="row-item"><h3>Private journeys</h3><a href="#">EXPLORE</a><p>Local food, culture and city experiences at your pace.</p></div>
+      <div class="row-item"><h3>Language &amp; business support</h3><a href="#">EXPLORE</a><p>Translation, arrival assistance and arranged visits.</p></div>
+      <div class="row-item"><h3>Wellbeing experiences</h3><a href="#">EXPLORE</a><p>Local practices and time to slow down.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="team">
+  <div class="container">
+    <h2>The people behind your plan</h2>
+    <p class="sub">Planners and local guides who know the cities you will visit.</p>
+    <div class="team-grid">
+      <div class="member"><div class="photo"></div><b>[Name]</b><span>[Role] · [Guangzhou / Shenzhen]</span></div>
+      <div class="member"><div class="photo"></div><b>[Name]</b><span>[Role] · [Guangzhou / Shenzhen]</span></div>
+      <div class="member"><div class="photo"></div><b>[Name]</b><span>[Role] · [Guangzhou / Shenzhen]</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>A way to travel that understands you.</h2>
+  <p>Whether you are an entrepreneur seeking a business breakthrough, a family looking for time together, or a traveller seeking renewal, we are ready to begin.</p>
+  <div class="btns">
+    <a class="btn solid" href="contact.html">Plan my trip</a>
+    <a class="btn outline" href="contact.html">Contact us</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-col"><h4>Explore all journeys 探索所有旅程</h4>
+      <a href="#">Journey Map 旅程地图</a><a href="#">Travel Curriculum 旅行课程</a><a href="#">First-Time Traveler 初次旅行者</a></div>
+    <div class="footer-col"><h4>By destination 按目的地</h4>
+      <a href="#">Mainland China 中国大陆</a><a href="#">Hong Kong 香港</a><a href="#">Taiwan 台湾</a><a href="#">Mongolia 蒙古</a><a href="#">Rest of World (Outbound) 世界其他地区（出发）</a></div>
+    <div class="footer-col"><h4>By length 按时长</h4>
+      <a href="#">Day Experiences 日常体验</a><a href="#">Multi-day Journeys 多日旅行</a></div>
+    <div class="footer-col"><h4>By interest 按兴趣</h4>
+      <a href="#">First-Time Travel 首次旅行</a><a href="#">Archaeology 考古</a><a href="#">Culinary 烹饪艺术</a><a href="#">Hiking (GUDAO) 徒步旅行（古道）</a><a href="#">History 历史</a><a href="#">Trains 火车</a><a href="#">River Cruise 河上巡航</a><a href="#">Wine 葡萄酒</a></div>
+    <div class="footer-col"><h4>By group 按团体</h4>
+      <a href="#">Private Journeys 私人之旅</a><a href="#">Small Group Journeys 小型团体旅行</a><a href="#">Expert-Led Journeys 专家主导旅行</a><a href="#">Family Travel 家庭旅行</a></div>
+    <div class="footer-col"><h4>What's trending 当前热门</h4>
+      <a href="#">What's Trending (2026) 当前热门（2026年）</a><a href="#">Chongqing 重庆</a><a href="#">High Tech 高科技</a><a href="#">Songyang 松阳</a><a href="#">Zhangjiajie 张家界</a></div>
+  </div>
+  <div class="footer-bottom">
+    <nav>
+      <a href="index.html">Home</a><a href="about.html">About Us</a><a href="#">Private journeys</a><a href="#">Translation</a><a href="#">Business visits</a><a href="#">Wellness retreats</a>
+    </nav>
+    <a class="btn" href="contact.html">Contact us</a>
+  </div>
+</footer>
+
+</body>
+</html>
